@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - "alerts.yml"
+
+scrape_configs:
+  - job_name: "ml_monitoring_exporter"
+    static_configs:
+      # Используйте "localhost:8000" при локальном запуске Prometheus
+      # или "host.docker.internal:8000" при запуске Prometheus в Docker
+      - targets: ["localhost:8000"]

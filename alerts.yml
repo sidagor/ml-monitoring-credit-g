@@ -1,0 +1,11 @@
+groups:
+  - name: ml_model_monitoring
+    rules:
+      - alert: ModelF1ScoreDropped
+        expr: model_f1_current < 0.60
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Упал F1-score модели в мониторинге"
+          description: "Текущее значение model_f1_current={{ $value }} ниже порога 0.60."
